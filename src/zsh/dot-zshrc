@@ -304,6 +304,9 @@ fi
 
 alias q='goto_repo_root'
 
+# noglob so `*2w` reaches the line unexpanded
+alias ti='noglob _task_inbox'
+
 alias ipv4='ipv4_address'
 
 alias sp='pkg_search'
@@ -580,6 +583,11 @@ function _herdr_label_pane() {
 function _herdr_label_agent() {
   local cmd=${${(z)3}[1]:t}
   (( ${_herdr_agents[(Ie)${cmd}]} )) && _herdr_title_pane "${_herdr_place} · ${cmd}"
+}
+
+function _task_inbox() {
+  (( $# )) || { echo 'usage: ti <task>' >&2; return 1 }
+  print -r -- "$*" >> ~/inbox.txt
 }
 
 if [[ -n ${HERDR_ENV} ]]; then
