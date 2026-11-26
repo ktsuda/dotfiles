@@ -319,6 +319,7 @@ myStartupHook = do
     spawnOnce "nitrogen --restore &"
     spawnOnce "compton -c -b -m 0.75 &"
     spawnOnce "fcitx5 -dr &"
+    spawnOnce "~/.local/share/xmobar/fcitx5-mode.py &"
     spawnOnce "xclock -geometry +10-10 &"
     -- spawnOnce "flatpak run org.deskflow.deskflow"
     -- spawnOnce "nm-applet &"
