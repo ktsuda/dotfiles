@@ -26,6 +26,9 @@ PATH = "/StatusNotifierWatcher"
 ON = "<fc=#f38ba8> {} </fc>"
 OFF = "<fc=#6c7086> {} </fc>"
 UNKNOWN = OFF.format("--")
+# Pad full-width labels to the width of "en" / "A_" (32px with ON's spaces).
+# Spaces next to a CJK glyph render at 4px, not 8px, hence two per side.
+RELABEL = {"あ": " あ ", "ア": " ア ", "Ａ": " Ａ "}
 
 dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
 bus = dbus.SessionBus()
@@ -40,7 +43,8 @@ def mode(service):
         label = str(props.get("label", ""))
         # The engine's mode action is a submenu labelled "<mode> - <description>".
         if children and props.get("children-display") == "submenu":
-            return ON.format(label.split(" - ")[0])
+            short = label.split(" - ")[0]
+            return ON.format(RELABEL.get(short, short))
         if props.get("toggle-type") == "radio" and props.get("toggle-state") == 1:
             current_im = props
     if current_im is None or current_im.get("icon-name") == "input-keyboard":
