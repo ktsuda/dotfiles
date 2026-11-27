@@ -11,6 +11,7 @@
 #   fcitx5-mode.py --follow  print the mode on every change (xmobar CommandReader)
 # Split in two because one xmobar runs per screen, but only one process can own
 # the watcher name.
+import os
 import sys
 
 import dbus
@@ -111,7 +112,15 @@ def daemon():
 
 def follow():
     def show(text):
-        print(text, flush=True)
+        try:
+            print(text, flush=True)
+        except BrokenPipeError:
+            os._exit(0)
+
+    # os._exit: GLib and dbus-python callbacks swallow SystemExit.
+    # Exit as soon as xmobar goes away. Writes happen only on mode changes, so
+    # waiting for EPIPE would leave one orphan per xmobar restart or crash.
+    GLib.io_add_watch(sys.stdout.fileno(), GLib.IO_ERR | GLib.IO_HUP, lambda *_: os._exit(0))
 
     def pull(*_):
         try:
