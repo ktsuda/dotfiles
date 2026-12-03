@@ -6,6 +6,7 @@
     ignoreCase = false
     excludesFile = ~/.config/git/ignore
     quotepath = false
+    pager = less -S
 [merge]
     conflictStyle = zdiff3
 [push]
@@ -21,7 +22,8 @@
 [alias]
     fix = commit --amend
     now = commit --amend --no-edit
-    ll = log --graph --date-order --abbrev-commit --date=short --pretty=format:'%C("#89dceb")%ad %C("#cba6f7")%h %C("#a6e3a1")%cn %C("#cdd6f4")%s %C("#f9e2af")%d%Creset'
+    ll = log --date-order --abbrev-commit --date=format-local:'%Y-%m-%d %H:%M' \
+        --pretty=format:'%C(111)%ad %C(183)%h %C(116)%cn%C(216)%d %Creset%s'
     la = ll --all
     sub = submodule update --init --recursive
     clang-format = clang-format-12
