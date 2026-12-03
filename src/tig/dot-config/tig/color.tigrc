@@ -1,3 +1,38 @@
-color cursor black cyan bold
-color title-focus black blue bold
-color title-blur black blue
+# catppuccin mocha for tig
+# ref. /doc/catppuccin-mocha.md
+
+color  default        default   default
+color  cursor         color234  color151  bold
+color  cursor-blur    color151  default   bold
+color  status         color151  default
+color  title-focus    color234  color111  bold
+color  title-blur     color234  color103
+color  search-result  color234  color223
+
+# Diff colors
+color  diff-header  color223  default
+color  diff-index   color111  default
+color  diff-chunk   color183  default
+color  "diff --"    color223  default
+color  "@@"         color183  default
+color  "+"          color151  default
+color  " +"         color151  default
+color  "-"          color211  default
+color  " -"         color211  default
+
+# Main / Log view
+color  date            color111  default
+color  author          color116  default
+color  id              color183  default
+color  main-head       color216  default
+color  main-tag        color211  default  bold
+color  main-local-tag  color211  default
+color  main-remote     color223  default
+color  main-tracked    color216  default
+color  main-ref        color116  default
+color  graph-commit    color111  default
+
+# Status / Stage view
+color  stat-staged     color151  default
+color  stat-unstaged   color211  default
+color  stat-untracked  color223  default
