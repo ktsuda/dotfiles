@@ -59,6 +59,7 @@ rex.bind("ctrl+t>z", "pane.zoom")
 rex.bind("ctrl+t>r", "client.mode.enter", { name = "resize" })
 rex.bind("ctrl+t>ctrl+r", "client.mode.enter", { name = "resize" })
 rex.bind("ctrl+t>b", "client.sidebar.toggle")
+rex.bind("ctrl+t>a", "client.sidebar.activity.toggle")
 -- With a single tab pane.move_to_tab is unavailable and the key falls
 -- through to the terminal, where ctrl+m is Enter; swallow it instead.
 rex.action{
@@ -121,5 +122,5 @@ rex.bind("ctrl+shift+v", "pane.paste")
 rex.bind("ctrl+shift+c", "pane.copy")
 rex.bind("cmd+.", "client.config.reload")
 rex.bind("ctrl+shift+.", "client.config.reload")
-rex.bind("cmd+n", "client.window.new")
-rex.bind("ctrl+shift+n", "client.window.new")
+rex.bind("cmd+n", "session.new")
+rex.bind("ctrl+shift+n", "session.new")

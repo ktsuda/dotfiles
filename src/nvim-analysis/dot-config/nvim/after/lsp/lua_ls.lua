@@ -6,7 +6,7 @@ return {
     Lua = {
       hint = { enable = true },
       runtime = { version = "LuaJIT" },
-      diagnostics = { globals = { "vim", "require" } },
+      diagnostics = { globals = { "vim", "require", "rex } },
       workspace = { library = vim.api.nvim_get_runtime_file("", true) },
     },
     telemetry = { enable = false },
