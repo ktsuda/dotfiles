@@ -61,7 +61,7 @@ function parse_args() {
 }
 
 function set_default() {
-    STOW_FOLDERS=(vim ripgrep git lazygit tig btop zsh nvim "${STOW_FOLDERS[@]}")
+    STOW_FOLDERS=(vim ripgrep git lazygit tig btop zsh nvim herdr "${STOW_FOLDERS[@]}")
 }
 
 function set_all() {
@@ -74,7 +74,7 @@ function unsupported_os() {
 }
 
 function set_shared() {
-    STOW_FOLDERS+=(herdr)
+    STOW_FOLDERS+=()
     case ${OSTYPE} in
         darwin*) ;;
         linux-gnu*)
@@ -87,7 +87,7 @@ function set_shared() {
 }
 
 function set_private() {
-    STOW_FOLDERS+=(wakatime nvim-analysis espanso herdr claude)
+    STOW_FOLDERS+=(wakatime nvim-analysis espanso claude)
     case ${OSTYPE} in
         darwin*)
             STOW_FOLDERS+=(yazi sketchybar aerospace borders ghostty ghostty-darwin rex)
