@@ -158,7 +158,9 @@ compdef _uv uv
 # ===== tool init =====
 
 # Set the default editor
-if (( $+commands[nvim] )); then
+if (( $+commands[neopane] )); then
+  EDITOR='neopane'
+elif (( $+commands[nvim] )); then
   EDITOR='nvim'
 elif (( $+commands[vim] )); then
   EDITOR='vim'

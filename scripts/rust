@@ -29,3 +29,4 @@ ${HOME}/.cargo/bin/cargo install wlctl # wlctl
 ${HOME}/.cargo/bin/cargo install kondo # kondo
 ${HOME}/.cargo/bin/cargo install dnsglobe # dnsglobe
 ${HOME}/.cargo/bin/cargo install grex # grex
+${HOME}/.cargo/bin/cargo install neopane # neopane
