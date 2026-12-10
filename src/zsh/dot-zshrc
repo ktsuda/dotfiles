@@ -317,6 +317,8 @@ if (( $+commands[herdr] )); then
   alias s='custom_herdr_session'
 fi
 
+alias fman='print -rl -- ${(k)commands} | _fzf_pick | xargs man'
+
 # ===== functions / widgets =====
 
 # prompt
