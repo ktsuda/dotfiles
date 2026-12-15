@@ -75,4 +75,3 @@ cd dotfiles
 cd dotfiles
 ./update -d
 ```
-
