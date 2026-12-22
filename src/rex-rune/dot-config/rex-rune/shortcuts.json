@@ -1,0 +1,152 @@
+{
+  "shortcuts": [
+    {
+      "action": "client.palette.toggle",
+      "keys": "ctrl+t>shift+/"
+    },
+    {
+      "action": "client.sidebar.toggle",
+      "keys": "ctrl+t>b"
+    },
+    {
+      "action": "client.settings",
+      "keys": "ctrl+t>,"
+    },
+    {
+      "action": "session.new",
+      "keys": "ctrl+t>shift+n"
+    },
+    {
+      "action": "session.switch",
+      "keys": "ctrl+t>w"
+    },
+    {
+      "action": "session.rename",
+      "keys": "ctrl+t>shift+4"
+    },
+    {
+      "action": "client.tab.new",
+      "keys": "ctrl+t>c"
+    },
+    {
+      "action": "client.tab.close",
+      "keys": "ctrl+t>shift+x"
+    },
+    {
+      "action": "client.tab.rename",
+      "keys": "ctrl+t>shift+a"
+    },
+    {
+      "action": "client.tab.next_global",
+      "keys": "ctrl+t>n"
+    },
+    {
+      "action": "client.tab.previous_global",
+      "keys": "ctrl+t>p"
+    },
+    {
+      "action": "client.tab.move",
+      "args": {
+        "direction": "backward"
+      },
+      "keys": "ctrl+t>shift+,"
+    },
+    {
+      "action": "client.tab.move",
+      "args": {
+        "direction": "forward"
+      },
+      "keys": "ctrl+t>shift+."
+    },
+    {
+      "action": "pane.split",
+      "args": {
+        "direction": "right"
+      },
+      "keys": "ctrl+t>;"
+    },
+    {
+      "action": "pane.split",
+      "args": {
+        "direction": "down"
+      },
+      "keys": "ctrl+t>-"
+    },
+    {
+      "action": "pane.zoom",
+      "keys": "ctrl+t>z"
+    },
+    {
+      "action": "pane.focus",
+      "args": {
+        "direction": "left"
+      },
+      "keys": "ctrl+t>h"
+    },
+    {
+      "action": "pane.focus",
+      "args": {
+        "direction": "right"
+      },
+      "keys": "ctrl+t>l"
+    },
+    {
+      "action": "pane.focus",
+      "args": {
+        "direction": "up"
+      },
+      "keys": "ctrl+t>k"
+    },
+    {
+      "action": "pane.focus",
+      "args": {
+        "direction": "down"
+      },
+      "keys": "ctrl+t>j"
+    },
+    {
+      "action": "pane.move",
+      "args": {
+        "direction": "left"
+      },
+      "keys": "ctrl+t>shift+h"
+    },
+    {
+      "action": "pane.move",
+      "args": {
+        "direction": "right"
+      },
+      "keys": "ctrl+t>shift+l"
+    },
+    {
+      "action": "pane.move",
+      "args": {
+        "direction": "up"
+      },
+      "keys": "ctrl+t>shift+k"
+    },
+    {
+      "action": "pane.move",
+      "args": {
+        "direction": "down"
+      },
+      "keys": "ctrl+t>shift+j"
+    },
+    {
+      "action": "pane.move_to_tab",
+      "keys": "ctrl+t>shift+t"
+    },
+    {
+      "action": "client.close",
+      "keys": "ctrl+t>x"
+    },
+    {
+      "action": "pane.rename",
+      "keys": "ctrl+t>shift+p"
+    },
+    {
+      "action": "pane.copy_mode",
+      "keys": "ctrl+t>["
+    }
+  ]
+}
