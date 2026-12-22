@@ -291,6 +291,12 @@ if (( $+commands[lazygit] )); then
   alias l='lazygit'
 fi
 
+if [[ -n "$REX_BLOCK" ]]; then
+  if [[ -z "$REX_SERVER" ]]; then
+    export REX_SERVER="unix://${XDG_RUNTIME_DIR}/rex/server.sock"
+  fi
+fi
+
 alias v="${EDITOR}"
 
 if (( $+commands[nvim] )); then
