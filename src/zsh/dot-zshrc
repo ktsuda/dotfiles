@@ -398,7 +398,7 @@ bindkey "^s" git_repo_cd
 function git_repo_checkout() {
   exec </dev/tty
   exec <&1
-  local top list output
+  local top list output err
   if ! git rev-parse --git-dir > /dev/null 2>&1; then
     zle redisplay > /dev/null 2>&1 || true
     return
@@ -432,10 +432,16 @@ function git_repo_checkout() {
       dir=${HOME}/.local/share/worktrees/${${root:t}%.git}/${query//\//-}
     fi
     # Existing local or remote branch first, else a new branch off HEAD
-    { git worktree add "${dir}" "${query}" || git worktree add -b "${query}" "${dir}" } \
-      >/dev/null 2>&1 && builtin cd -- "${dir}"
+    # If the branch exists, -b would only mask the real error
+    if err=$(git worktree add "${dir}" "${query}" 2>&1) ||
+      { ! git show-ref --verify --quiet "refs/heads/${query}" &&
+        err=$(git worktree add -b "${query}" "${dir}" 2>&1) }; then
+      err=
+      builtin cd -- "${dir}"
+    fi
   fi
   zle reset-prompt > /dev/null 2>&1 || true
+  [ -z "${err}" ] || zle -M -- "${err}"
 }
 zle -N git_repo_checkout
 bindkey "^w" git_repo_checkout
