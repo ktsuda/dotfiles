@@ -71,6 +71,7 @@ path=(
   ~/Library/Python/3.9/bin(N-/)
   ~/.config/yarn/global/node_modules/bin(N-/)
   ~/.deno/bin(N-/)
+  ~/.bun/bin(N-/)
   /bin
   /sbin
   /usr/bin
@@ -92,6 +93,10 @@ esac
 typeset -U fpath
 
 # ===== plugins / completion =====
+
+if (( $+commands[bun] )); then
+  [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+fi
 
 if (( $+commands[brew] )); then
   # shellenv sets HOMEBREW_PREFIX on macOS; fall back for Linuxbrew
