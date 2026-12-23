@@ -394,16 +394,21 @@ bindkey "^s" git_repo_cd
 # <branch> and its worktree under ~/.local/share/worktrees/<repo> (bare
 # repo: inside it), the same place herdr's create-worktree.sh uses.
 # ctrl-d removes the selected worktree and deletes its branch.
+# --no-exit-0 keeps the prompt open when there is no other worktree yet.
 function git_repo_checkout() {
   exec </dev/tty
   exec <&1
   local top list output
+  if ! git rev-parse --git-dir > /dev/null 2>&1; then
+    zle redisplay > /dev/null 2>&1 || true
+    return
+  fi
   top=$(git rev-parse --show-toplevel 2>/dev/null)
   # Branches checked out in a worktree other than this one, as "branch<TAB>path"
   list="git for-each-ref refs/heads --format='%(if)%(worktreepath)%(then)%(if:notequals=${top})%(worktreepath)%(then)%(refname:short)%09%(worktreepath)%(end)%(end)' | grep ."
   output=$(\
       eval "${list}" 2>/dev/null | \
-      _fzf_pick --print-query --delimiter='\t' --with-nth=1 \
+      _fzf_pick --no-exit-0 --print-query --delimiter='\t' --with-nth=1 \
       --bind "ctrl-d:execute(git worktree remove {2} && git branch -D {1})+reload(${list})" \
     )
 
