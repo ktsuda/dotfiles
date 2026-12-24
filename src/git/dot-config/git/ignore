@@ -3,3 +3,4 @@ nvim/.config/nvim/plugin
 .cache
 
 **/.claude/settings.local.json
+graphify-out
