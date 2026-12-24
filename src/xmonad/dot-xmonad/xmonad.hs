@@ -322,7 +322,7 @@ myStartupHook = do
     -- spawn, not spawnOnce: restarts a dead daemon; a live one keeps the name
     -- and the new process exits.
     spawn "~/.local/share/xmobar/fcitx5-mode.py"
-    spawnOnce "xclock -geometry +10-10 &"
+    spawnOnce "xclock -geometry -12+57 &"
     -- spawnOnce "flatpak run org.deskflow.deskflow"
     -- spawnOnce "nm-applet &"
     -- spawnOnce "stalonetray &"
