@@ -40,7 +40,7 @@ myClickJustFocuses = False
 
 -- Width of the window border in pixels.
 --
-myBorderWidth   = 2
+myBorderWidth   = 1
 
 -- modMask lets you specify which modkey you want to use. The default
 -- is mod1Mask ("left alt").  You may also consider using mod3Mask
@@ -68,7 +68,7 @@ myPhysicalWorkspaces n = [marshall s w | w <- myWorkspaces, s <- [0 .. n - 1]]
 
 -- Border colors for unfocused and focused windows, respectively.
 --
-myNormalBorderColor  = "#45475a" -- surface_1
+myNormalBorderColor  = "#6c7086" -- overlay_0
 myFocusedBorderColor = "#cba6f7" -- mauve
 
 ------------------------------------------------------------------------
@@ -200,7 +200,7 @@ myMouseBindings (XConfig {XMonad.modMask = modm}) = M.fromList $
 -- The available layouts.  Note that each layout is separated by |||,
 -- which denotes layout choice.
 --
-myLayout = avoidStruts $ spacingRaw False (Border 10 10 10 10) True (Border 0 0 0 0) False
+myLayout = avoidStruts $ spacingRaw False (Border 2 1 1 1) True (Border 2 1 1 1) True
   $ (tiled ||| Mirror tiled ||| Full)
   where
      -- default tiling algorithm partitions the screen into two panes
@@ -317,12 +317,21 @@ myStartupHook = do
     spawnOnce "autocutsel -fork -selection CLIPBOARD" -- install autocutsel
     spawnOnce "xss-lock -- i3lock &"
     spawnOnce "nitrogen --restore &"
-    spawnOnce "compton -c -b -m 0.75 &"
+    spawnOnce "picom &"
     spawnOnce "fcitx5 -dr &"
     -- spawn, not spawnOnce: restarts a dead daemon; a live one keeps the name
     -- and the new process exits.
     spawn "~/.local/share/xmobar/fcitx5-mode.py"
-    spawnOnce "xclock -geometry -12+57 &"
+    spawnOnce "xclock -render \
+      \-geometry 128x128-2+36 \
+      \-xrm 'XClock.Clock.background: #1e1e2e' \
+      \-xrm 'XClock.borderColor: #cba6f7' \
+      \-xrm 'XClock.Clock.foreground: #cba6f7' \
+      \-xrm 'XClock.Clock.majorColor: #6c7086' \
+      \-xrm 'XClock.Clock.minorColor: #6c7086' \
+      \-xrm 'XClock.Clock.hourColor: #cba6f7' \
+      \-xrm 'XClock.Clock.minuteColor: #89b4fa' \
+      \-xrm 'XClock.Clock.secondColor: #6c7086' &"
     -- spawnOnce "flatpak run org.deskflow.deskflow"
     -- spawnOnce "nm-applet &"
     -- spawnOnce "stalonetray &"
