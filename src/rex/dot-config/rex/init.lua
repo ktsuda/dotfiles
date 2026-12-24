@@ -3,6 +3,7 @@
 rex.bind("ctrl+t>shift+/", "client.palette.toggle") -- help
 rex.bind("ctrl+t>,", "client.settings")
 rex.bind("ctrl+t>shift+r", "client.config.reload")
+rex.bind("ctrl+t>t", "client.toolbar.reveal")
 
 -- Workspaces map to sessions
 rex.bind("ctrl+t>w", "session.switch")
